@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path((?!admin/|admin$|_astro/).*)",
+      "has": [{ "type": "host", "value": "bangashrealestate.vercel.app" }],
+      "destination": "https://www.bangashrealestate.com/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

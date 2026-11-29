@@ -86,6 +86,25 @@ export function watchForUpdates() {
 }
 
 /** The small bar shown when a newer version is ready but the user is in the middle of something */
+/** The admin app has moved to the business domain. An app installed from the old address keeps
+    working, but shows this note so it can be installed again from the new address. */
+const NEW_ADMIN = 'https://www.bangashrealestate.com/admin/';
+export function MovedBar() {
+  const [hidden, setHidden] = useState(false);
+  if (hidden || location.hostname !== 'bangashrealestate.vercel.app') return null;
+  return (
+    <div class="a-update" role="status">
+      <span class="a-update__icon"><Icon name="external" size={18} /></span>
+      <span class="a-update__text">
+        <strong>The app has a new address</strong>
+        <small>Tap Open, sign in there and install the app again. Then remove this old one.</small>
+      </span>
+      <a class="a-btn a-btn--gold a-btn--sm" href={NEW_ADMIN} target="_blank" rel="noopener">Open</a>
+      <button type="button" class="a-update__close" onClick={() => setHidden(true)} aria-label="Later"><Icon name="x" size={16} /></button>
+    </div>
+  );
+}
+
 export function UpdateBar() {
   const [on, setOn] = useState(false);
   const [hidden, setHidden] = useState(false);

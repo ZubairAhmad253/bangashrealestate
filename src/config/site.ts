@@ -9,7 +9,7 @@
 
 /* Values that can also be set in Vercel → Project → Settings → Environment Variables
    (no code change needed — just redeploy):
-     PUBLIC_SITE_URL                   e.g. https://www.bangashrealestate.com  (when the custom domain is live)
+     PUBLIC_SITE_URL                   only if the domain ever changes (default: https://www.bangashrealestate.com)
      PUBLIC_GOOGLE_SITE_VERIFICATION   Google Search Console HTML-tag code
      PUBLIC_GA4_ID                     Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX */
 const env = (key: string): string => {
@@ -29,8 +29,8 @@ export const SITE = {
   motto: 'Your Trust, Our Commitment.',
 
   /** Live domain — used for the sitemap, canonical URLs, robots.txt and social previews.
-      When the custom domain is ready, set PUBLIC_SITE_URL in Vercel (or change the fallback here). */
-  url: (env('PUBLIC_SITE_URL') || 'https://bangashrealestate.vercel.app').replace(/\/+$/, ''),
+      The old address bangashrealestate.vercel.app sends visitors here (see vercel.json). */
+  url: (env('PUBLIC_SITE_URL') || 'https://www.bangashrealestate.com').replace(/\/+$/, ''),
 
   description:
     'Bangash Real Estate & Builders — trusted property dealers and builders in Rawalpindi & Islamabad. Buy, sell or rent houses, flats and plots in Airport Housing Society, Ghauri Town, Bahria Town, DHA and more. Bank loan available on selected properties.',

@@ -15,7 +15,7 @@ import { Reviews } from './pages/Reviews';
 import { Settings } from './pages/Settings';
 import { Account } from './pages/Account';
 import { Notifications } from './pages/Notifications';
-import { UpdateBar, watchForUpdates } from './update';
+import { MovedBar, UpdateBar, watchForUpdates } from './update';
 import logoUrl from '../assets/brand/logo-mark.png';
 
 /* ---------------- Hash router with smooth screen changes ---------------- */
@@ -118,6 +118,7 @@ export default function App() {
       <Toasts />
       <ConfirmHost />
       <UpdateBar />
+      <MovedBar />
     </>
   );
 }
