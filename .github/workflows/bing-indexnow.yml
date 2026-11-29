@@ -1,0 +1,27 @@
+# Sends new and changed pages to Bing (IndexNow) — Bing also feeds Yahoo, DuckDuckGo and ChatGPT search.
+# Runs every hour: reads the live sitemap and sends the pages whose "last changed" date is in the
+# last 3 hours (a page can be sent twice; that is harmless). Nothing to do by hand.
+# To send every page again: Actions → "Bing IndexNow" → Run workflow → hours = 0.
+name: Bing IndexNow
+
+on:
+  schedule:
+    - cron: '17 * * * *' # every hour
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Pages changed in the last … hours (0 = every page)'
+        default: '3'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send changed pages to Bing
+        run: node .github/scripts/indexnow.mjs "${{ github.event.inputs.hours || '3' }}"
