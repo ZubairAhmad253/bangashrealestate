@@ -18,10 +18,16 @@ export type { Property, Purpose, PropertyType } from './sample-properties';
 export { SAMPLE_PROPERTIES };
 
 /* ---------------- Supabase → Property ---------------- */
+// Title Case for listing titles typed in small letters ("5 marla house for sale" → "5 Marla House for Sale").
+// Only first letters are raised, so "DHA" or "iPhone"-style words stay as typed.
+const SMALL = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with', 'also']);
+export const titleCase = (s: string) =>
+  s.trim().replace(/\S+/g, (w, i: number) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)));
+
 const PLACEHOLDER: Record<PropertyType, ImageMetadata> = { plot: plot1, house: house1, flat: flat1 };
 const fromRow = (r: PropertyRow): Property => ({
   slug: r.slug,
-  title: r.title,
+  title: titleCase(r.title),
   purpose: r.purpose,
   type: r.type,
   price: Number(r.price),

@@ -7,7 +7,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PropertyCard from '../../components/PropertyCard.astro';
 import Icon from '../../components/Icon.astro';
 import Logo from '../../components/Logo.astro';
-import { ALL_PROPERTIES, PROPERTIES, formatPrice, isAvailable, priceText as priceOf, purposeLabel, typeLabel, type Property } from '../../data/properties';
+import { ALL_PROPERTIES, PROPERTIES, formatPrice, isAvailable, priceText as priceOf, purposeLabel, titleCase, typeLabel, type Property } from '../../data/properties';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import { getArea } from '../../data/areas';
 import { SITE, MESSAGES, whatsappLink, emailLink } from '../../config/site';
@@ -53,14 +53,18 @@ const mailHref = emailLink(`Enquiry: ${p.title} — ${p.location}`, `Dear Bangas
 
 // Page title + description built from the real listing data
 const purpose = purposeLabel[p.purpose];
-// Title Case for the search result title ("5 marla house for sale" → "5 Marla House for Sale")
-const SMALL = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with', 'also']);
-const niceTitle = p.title.replace(/\S+/g, (w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)));
-const baseTitle = `${niceTitle}${/\b(sale|rent)\b/i.test(p.title) ? '' : ` ${purpose.replace('For', 'for')}`}`;
+const baseTitle = `${titleCase(p.title.replace(/[\p{Extended_Pictographic}️]/gu, ''))}${/\b(sale|rent)\b/i.test(p.title) ? '' : ` ${purpose.replace('For', 'for')}`}`;
 const inArea = /airport|ghauri|bahria|dha|gulzar|chaklala|pwd|korang|media|soan/i.test(p.title) ? '' : ` in ${area?.name ?? p.location}`;
-// Keep titles short enough for Google (~65 characters): drop the city, then the area, if needed
-// (the location is worth a few extra characters, so the area-only version may run a little longer)
-const titleOptions: [string, number][] = [[`${baseTitle}${inArea ? ` in ${where}` : `, ${city}`}`, 68], [`${baseTitle}${inArea}`, 76], [baseTitle, 999]];
+// What people type into Google: size + type + sale/rent + area ("5 Marla House for Sale in Airport Housing Society")
+const searchTitle = `${p.size ? `${titleCase(p.size)} ` : ''}${typeLabel[p.type]} ${purpose.replace('For', 'for')} in ${area?.name ?? p.location}`;
+// Keep titles short enough for Google (~65 characters): drop the city, then the area, if needed.
+// When the typed title is so long that the area would be cut off, the search-style title is used instead.
+const titleOptions: [string, number][] = [
+  [`${baseTitle}${inArea ? ` in ${where}` : `, ${city}`}`, 68],
+  [`${baseTitle}${inArea}`, 76],
+  [`${searchTitle}${area && !/rawalpindi|islamabad/i.test(area.name) ? `, ${city}` : ''}`, 68],
+  [searchTitle, 999],
+];
 const pick = (extra: number) => titleOptions.find(([t, max]) => t.length + extra <= max)![0];
 const title = available
   ? pick(0)
