@@ -65,8 +65,10 @@ export const SITE = {
   ga4Id: env('PUBLIC_GA4_ID') || '',
   /** Google rating */
   googleRating: 4.9,
-  hours: 'Open daily: 9:00 AM – 10:00 PM',
-  hoursSchema: 'Mo-Su 09:00-22:00',
+  /** Same as the Google Business Profile hours (admin → Settings → Office timings overrides this text) */
+  hours: 'Mon–Sat: 9 AM – 10 PM (Friday break 1–3 PM) · Sunday closed',
+  /** For Google (structured data): Monday–Saturday 9–22, Friday break 13–15, Sunday closed */
+  hoursSchema: ['Mo-Th 09:00-22:00', 'Fr 09:00-13:00', 'Fr 15:00-22:00', 'Sa 09:00-22:00'],
 
   // Leave empty to hide the icon
   socials: {
@@ -140,7 +142,7 @@ export const MESSAGES = {
     'Thank you for contacting Bangash Real Estate & Builders. We have received your enquiry and our agent will contact you shortly.',
     '',
     'For a faster response, WhatsApp or call us: 0332-0445759',
-    'Office: Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4, Airport Housing Society, Rawalpindi (open daily 9 AM – 10 PM)',
+    'Office: Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4, Airport Housing Society, Rawalpindi (Mon–Sat 9 AM – 10 PM, Friday break 1–3 PM, Sunday closed)',
     '',
     'Bangash Real Estate & Builders — Your Trust, Our Commitment.',
   ].join('\n'),

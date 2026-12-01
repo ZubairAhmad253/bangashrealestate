@@ -46,6 +46,6 @@ export const HOME_FAQS = [
   },
   {
     q: 'How can I contact you quickly?',
-    a: 'The fastest way is WhatsApp — tap the green button on any page, or call 0332-0445759. Our office in Gulistan Plaza, Sector 4, Airport Housing Society is open daily from 9 AM to 10 PM.',
+    a: 'The fastest way is WhatsApp — tap the green button on any page, or call 0332-0445759. Our office in Gulistan Plaza, Sector 4, Airport Housing Society is open Monday to Saturday from 9 AM to 10 PM (Friday break 1 to 3 PM); Sunday closed.',
   },
 ];

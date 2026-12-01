@@ -41,4 +41,4 @@ If you own a plot here, our builders can design and construct your home — from
 
 ## Talk to a local agent
 
-See current [property in Airport Housing Society](/areas/airport-housing-society/), or visit us at Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4 — open daily 9 AM to 10 PM.
+See current [property in Airport Housing Society](/areas/airport-housing-society/), or visit us at Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4 — open Monday to Saturday, 9 AM to 10 PM.

@@ -40,7 +40,8 @@ export function WhatsAppReplies() {
       title: 'Away message',
       where: 'Business tools → Away message — outside your opening hours',
       text: [
-        `Thank you for your message! Our office is closed right now (${hours.replace(/^Open daily:\s*/i, 'open daily ')}).`,
+        'Thank you for your message! Our office is closed right now.',
+        `Office hours: ${hours}`,
         '',
         'Our agent will reply as soon as we open. Meanwhile, please share what you are looking for: buy, rent or sell; house, flat or plot; area and budget.',
       ].join('\n'),

@@ -42,7 +42,7 @@ export const CITIES: City[] = [
     faqs: [
       { q: 'Which is the best area to buy a house in Rawalpindi?', a: 'It depends on your budget and needs. Airport Housing Society and Gulzar-e-Quaid offer established neighbourhoods with good connectivity, Chaklala Scheme 3 offers spacious planned houses, and Bahria Town offers gated living. Tell us your budget and we will shortlist the best options.' },
       { q: 'Do you have houses for rent in Rawalpindi?', a: 'Yes. We regularly have full houses, upper and lower portions and flats for rent in Rawalpindi, especially in Airport Housing Society and nearby societies. Message us on WhatsApp with your requirements.' },
-      { q: 'Where is your office in Rawalpindi?', a: 'Our office is at Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4, Airport Housing Society, Rawalpindi. We are open daily from 9 AM to 10 PM.' },
+      { q: 'Where is your office in Rawalpindi?', a: 'Our office is at Gulistan Plaza No. 18, B Block, Street 13-A, Sector 4, Airport Housing Society, Rawalpindi. We are open Monday to Saturday from 9 AM to 10 PM (Friday break 1 to 3 PM); Sunday closed.' },
     ],
   },
   {
