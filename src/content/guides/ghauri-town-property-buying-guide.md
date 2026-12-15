@@ -90,4 +90,4 @@ A plot gives you control over the layout and the quality of materials. Before bu
 
 ## Next step
 
-To see what is currently available, browse [property in Ghauri Town](/properties/?area=ghauri-town). If you have found a property and want a second opinion on the price or paperwork, message us on WhatsApp at **0332-0445759** — we are glad to help.
+To see what is currently available, browse [property in Ghauri Town](/areas/ghauri-town/). If you have found a property and want a second opinion on the price or paperwork, message us on WhatsApp at **0332-0445759** — we are glad to help.

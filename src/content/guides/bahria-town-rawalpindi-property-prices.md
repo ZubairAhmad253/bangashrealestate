@@ -97,4 +97,4 @@ Outstanding development charges, maintenance dues and transfer fees can change t
 
 ## Talk to us before you decide
 
-You can see current [property in Bahria Town](/properties/?area=bahria-town) on our listings page. If you already have a property in mind, send us the phase, block and quoted price on WhatsApp at **0332-0445759** and we will tell you how it compares with recent deals.
+You can see current [property in Bahria Town](/areas/bahria-town/) on our listings page. If you already have a property in mind, send us the phase, block and quoted price on WhatsApp at **0332-0445759** and we will tell you how it compares with recent deals.
